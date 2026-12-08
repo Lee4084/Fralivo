@@ -29,7 +29,7 @@ internal fun PrepareClips(vm: DeskViewModel, onStorage: () -> Unit) {
             FileVideoPreview(clip.fileUri(), clip.asset.duration, from = clip.start, to = clip.end, pause = vm.panel != null)
         }
         Muted("Source · " + time(clip.asset.duration) + " · ${clip.asset.width} × ${clip.asset.height}")
-        Text(time(clip.start, true) + " – " + time(clip.end, true))
+        Text(time(clip.start) + " – " + time(clip.end))
         Action("Trim selected clip") { vm.panel = Panel("trim", "prepare", clip.id) }
     }
     Paper {
@@ -85,7 +85,7 @@ internal fun EditVideo(vm: DeskViewModel, draft: Draft) {
             Text("${draft.clips.size} clips · ${time(draft.duration)}")
             Timeline(vm, draft, clip)
             val index = draft.clips.indexOf(clip)
-            Muted("Clip ${index + 1} selected · ${time(clip.duration, true)}")
+            Muted("Clip ${index + 1} selected · ${time(clip.duration)}")
             if (draft.clips.size >= Limits.CLIPS) Muted("Add and Split become available after you remove a clip.")
             if (draft.clips.any { it.visible.any { cue -> cue.review == Review.NEEDS_REVIEW } }) {
                 Status("A cut or split changed some captions. Check their text and timing.")
@@ -168,15 +168,17 @@ private fun moveClip(vm: DeskViewModel, draft: Draft, clip: Clip, delta: Int) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun TrimClip(vm: DeskViewModel, clip: Clip, prepare: Boolean, close: () -> Unit) {
-    var start by rememberSaveable(clip.id) { mutableStateOf(time(clip.start, true)) }
-    var end by rememberSaveable(clip.id) { mutableStateOf(time(clip.end, true)) }
+    var start by rememberSaveable(clip.id) { mutableStateOf(time(clip.start)) }
+    var end by rememberSaveable(clip.id) { mutableStateOf(time(clip.end)) }
     var confirm by rememberSaveable { mutableStateOf(false) }
-    val low = parseTime(start)
-    val high = parseTime(end)
+    var rangeStart by rememberSaveable(clip.id) { mutableStateOf<Long?>(clip.start) }
+    var rangeEnd by rememberSaveable(clip.id) { mutableStateOf<Long?>(clip.end) }
+    val low = rangeStart
+    val high = rangeEnd
     val valid = low != null && high != null && low >= 0 && high <= clip.asset.duration && high - low >= Limits.CLIP_MIN
     val draft = vm.draft
     val fits = prepare || low == null || high == null || (draft?.duration ?: 0) - clip.duration + high - low <= Limits.DURATION
-    val changed = start != time(clip.start, true) || end != time(clip.end, true)
+    val changed = low != clip.start || high != clip.end
     val back = { if (vm.saveRetry == null && !vm.saving) { if (changed) confirm = true else close() } }
     val apply = {
         if (valid && fits) {
@@ -188,15 +190,17 @@ internal fun TrimClip(vm: DeskViewModel, clip: Clip, prepare: Boolean, close: ()
         }
     }
     DeskDialog("Trim clip", back) {
-        Muted("Source video · " + time(clip.asset.duration, true))
+        Muted("Source video · " + time(clip.asset.duration))
         val a = (low ?: clip.start).coerceIn(0, clip.asset.duration)
         val b = (high ?: clip.end).coerceIn(a, clip.asset.duration)
         RangeSlider(a.toFloat()..b.toFloat(), { range ->
-            start = time(range.start.roundToLong(), true)
-            end = time(range.endInclusive.roundToLong(), true)
+            rangeStart = range.start.roundToLong()
+            rangeEnd = range.endInclusive.roundToLong()
+            start = time(checkNotNull(rangeStart))
+            end = time(checkNotNull(rangeEnd))
         }, valueRange = 0f..clip.asset.duration.toFloat(), enabled = !DeskBusy.current)
-        TimeFields(start, end, { start = it }, { end = it })
-        if (!valid) Status("Choose an interval of at least 0.500 seconds within this source.", error = true)
+        TimeFields(start, end, { start = it; rangeStart = parseTime(it) }, { end = it; rangeEnd = parseTime(it) })
+        if (!valid) Status("Choose an interval of at least half a second within this source.", error = true)
         if (!fits) Status("Keep the project at ${time(Limits.DURATION)} or less.", error = true)
         SaveRecovery(vm)
         Action("Apply trim", primary = true, enabled = valid && fits, onClick = apply)
@@ -211,14 +215,14 @@ internal fun SplitClip(vm: DeskViewModel, draft: Draft, clip: Clip, close: () ->
     val minimum = offset + Limits.CLIP_MIN
     val maximum = offset + clip.duration - Limits.CLIP_MIN
     val initial = vm.position.coerceIn(offset, offset + clip.duration)
-    var entered by rememberSaveable(clip.id) { mutableStateOf(time(initial, true)) }
-    val at = parseTime(entered)
+    var entered by rememberSaveable(clip.id) { mutableStateOf(time(initial)) }
+    val at = if (entered == time(initial)) initial else parseTime(entered)
     val valid = at != null && at in minimum..maximum && draft.clips.size < Limits.CLIPS
     DeskDialog("Split clip", close) {
         OutlinedTextField(entered, { entered = it }, label = { Text("Split at project time") },
             modifier = Modifier.fillMaxWidth(), singleLine = true, isError = !valid)
-        Muted("Keep at least 0.500 seconds on each side. Use mm:ss.SSS.")
-        if (!valid) Status("Choose a split between ${time(minimum, true)} and ${time(maximum, true)}.", error = true)
+        Muted("Keep at least half a second on each side. Use mm:ss.")
+        if (!valid) Status("Choose a split between ${time(minimum)} and ${time(maximum)}.", error = true)
         SaveRecovery(vm)
         Action("Split", primary = true, enabled = valid) {
             val source = draft.sourceTime(clip.id, checkNotNull(at))
@@ -226,7 +230,7 @@ internal fun SplitClip(vm: DeskViewModel, draft: Draft, clip: Clip, close: () ->
             if (next != draft) vm.commit(next) {
                 val right = next.clips[draft.clips.indexOf(clip) + 1]
                 vm.jump(right)
-                vm.notice = "Split at ${time(at, true)}. ${next.clips.size} clips · ${time(next.duration)}."
+                vm.notice = "Split at ${time(at)}. ${next.clips.size} clips · ${time(next.duration)}."
                 close()
             }
         }

@@ -1,0 +1,42 @@
+Fralivo publication notes
+Prepared December 3, 2026
+
+Files
+01-Privacy-Policy.txt contains the English Privacy Policy.
+02-Terms-of-Use.txt contains the English Terms of Use.
+03-Short-Description.txt contains only the short description for copying.
+04-Full-Description.txt contains only the full description for copying.
+
+Confirmed text choices
+App name Fralivo
+Support email fralivoapp@gmail.com
+Document language English
+The policy and terms refer to Fralivo and omit a named developer or operating entity, as requested.
+Effective date December 3, 2026. Align this date with the actual publication date when posting the documents.
+
+Store listing lengths
+App name contains 7 characters.
+Short description contains 78 characters, excluding its final newline.
+Full description contains 2,187 characters, including line breaks and the final newline.
+Google Play's published limits are 30 characters for app name, 80 for short description and 4,000 for full description.
+
+Current implementation findings
+The app selects media through Android's media/document picker and processes it locally. The English recognition model is bundled. The inspected code contains no account system, advertising integration, analytics integration or automatic remote crash reporting.
+Selected source copies, project records, captions, temporary work and recognition model files use context.noBackupFilesDir. Appearance preferences use SharedPreferences. Android backup is enabled, so eligible settings and external exports may be handled by system or user-selected backup services. The documents reflect this distinction.
+The inspected merged debug manifest declares ACCESS_NETWORK_STATE and WAKE_LOCK and does not declare INTERNET, microphone, camera, contacts, location or broad media-library permissions. Confirm the final release manifest and dependencies if they change before submission.
+
+Publication work remaining
+Publish the final Privacy Policy at a publicly accessible web URL and enter that URL in Play Console. Google Play requires a working, publicly accessible, non-geofenced privacy-policy URL and an in-app privacy-policy link or text. Its policy specifies a non-editable privacy page rather than a PDF.
+The source currently has empty privacyUrl, termsUrl, privacyAsset, termsAsset, supportChannel and legalEntity values in ReleaseInfo. The in-app legal reader currently has no policy or terms content configured. Connect the approved documents or their published URLs to the existing app entry points before release.
+Some secondary in-app text still uses the earlier name Movia, including the personal center, Help and About. These should be aligned with Fralivo for the release.
+The Play Console Data safety form is a separate declaration. Complete it using the final released app, included SDKs and actual data handling, including any support process. These text files do not submit that form.
+Target audience, distribution regions and any country-specific disclosures should be matched to the actual release choices. The younger-user wording avoids selecting an unconfirmed fixed age threshold.
+These materials cover the four requested texts. Signing, release AAB generation, Play Console fields and public web hosting are separate release steps.
+
+Sources checked December 3, 2026
+Google Play User Data policy
+https://support.google.com/googleplay/android-developer/answer/10144311?hl=en
+Google Play main store listing requirements
+https://support.google.com/googleplay/android-developer/answer/9859152?hl=en
+
+The texts are based on the inspected current implementation. Update the policy and terms when features, SDKs or actual information handling change. Jurisdiction-specific legal obligations require review against the markets where the app is offered.

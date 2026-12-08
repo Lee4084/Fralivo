@@ -1,6 +1,8 @@
 package com.example.myanzhuo
 
 import android.view.Gravity
+import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
@@ -27,7 +29,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 
 internal val DeskBusy = compositionLocalOf { false }
-internal val CardShape = RoundedCornerShape(18.dp)
+internal val CardShape = RoundedCornerShape(24.dp)
 internal val PreviewShape = RoundedCornerShape(14.dp)
 
 internal enum class Glyph(val path: String) {
@@ -64,9 +66,10 @@ internal fun DeskIconButton(glyph: Glyph, label: String, enabled: Boolean = true
 
 @Composable
 internal fun Paper(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    Surface(modifier.fillMaxWidth(), shape = CardShape, color = MaterialTheme.colorScheme.surfaceContainerLow,
+    Surface(modifier.fillMaxWidth(), shape = CardShape, color = Color.Transparent,
+        shadowElevation = 2.dp,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
-        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
+        Column(Modifier.background(Brush.linearGradient(listOf(MaterialTheme.colorScheme.surfaceContainerLow, MaterialTheme.colorScheme.surface))).padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
     }
 }
 
@@ -77,7 +80,11 @@ internal fun Action(
 ) {
     val target = modifier.heightIn(min = 48.dp)
     val active = enabled && (ignoreBusy || !DeskBusy.current)
-    if (primary) Button(onClick, target, enabled = active, shape = PreviewShape,
+    if (primary) Button(onClick, target.clip(CardShape).background(
+        Brush.linearGradient(if (active) listOf(Color(0xFFB44D69), Color(0xFF98415F), Color(0xFF7F355F))
+        else listOf(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.surfaceVariant))),
+        colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = Color.White),
+        enabled = active, shape = CardShape,
         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)) { Text(label) }
     else OutlinedButton(onClick, target, enabled = active, shape = PreviewShape,
         colors = ButtonDefaults.outlinedButtonColors(containerColor = MaterialTheme.colorScheme.surface, contentColor = MaterialTheme.colorScheme.onSurface),

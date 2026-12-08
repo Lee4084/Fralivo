@@ -169,10 +169,9 @@ internal fun photoSize(width: Int, height: Int, edge: Int): Pair<Int, Int> {
     return (width * scale).roundToInt().coerceAtLeast(1) to (height * scale).roundToInt().coerceAtLeast(1)
 }
 
-internal fun time(ms: Long, precise: Boolean = false): String {
-    val main = String.format(Locale.US, "%02d:%02d", ms / 60000, ms / 1000 % 60)
-    return if (precise) main + String.format(Locale.US, ".%03d", ms % 1000) else main
-}
+internal fun time(ms: Long): String =
+    String.format(Locale.US, "%02d:%02d", ms / 60000, ms / 1000 % 60)
+
 
 internal fun parseTime(text: String): Long? {
     val match = Regex("""(\d{1,4}):([0-5]\d)(?:\.(\d{1,3}))?""").matchEntire(text.trim()) ?: return null

@@ -200,7 +200,7 @@ private fun PlayerControls(
                 player.play()
             }
         }
-        Text(time(scrub?.roundToLong() ?: current, true) + " / " + time(duration),
+        Text(time(scrub?.roundToLong() ?: current) + " / " + time(duration),
             style = MaterialTheme.typography.bodySmall)
     }
     if (duration > 0) Slider(value = (scrub ?: current.toFloat()).coerceIn(0f, duration.toFloat()),

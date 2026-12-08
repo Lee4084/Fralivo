@@ -1,0 +1,39 @@
+Fralivo Terms of Use
+
+Effective date December 3, 2026
+Support fralivoapp@gmail.com
+
+1. These terms
+These terms govern your use of Fralivo. Please read them before using the app. If you cannot enter into a binding agreement under local law, use the app with the involvement and authorization of a parent or guardian. If you do not agree to these terms, discontinue use.
+
+2. App features
+Fralivo provides on-device English caption generation, caption review and editing, basic video trimming, splitting and arranging, video and photo filters, single-photo editing and local export. Available formats, project limits, resolutions and performance depend on the current version, selected media, device capability and available storage. The app shows applicable limits and available export choices.
+Keep the app open while processing or exporting and follow any interruption or recovery message shown. A successful export must be checked at its saved destination.
+
+3. Your media and permissions
+You retain your rights to your media and edits. Selecting a file authorizes the local copying and processing needed to perform the operations you request. These terms do not grant us ownership of your media or permission to publish or use it for training.
+You are responsible for having the copyright, privacy, publicity and other permissions needed to edit, subtitle, export or share content. Do not use Fralivo to infringe others' rights or violate applicable law. Do not distribute harmful or unlawful content or interfere with the app's operation. Any restrictions apply subject to rights that cannot lawfully be excluded, including applicable software interoperability rights.
+
+4. Caption accuracy and editing results
+Automatic captions can contain errors, omit speech or misinterpret names and timing. Results depend on audio quality, language and device processing. Review the text and timing before exporting or relying on it. Fralivo is a media-editing tool and does not provide certified transcripts or professional legal, medical or accessibility certification services.
+Cropping, filters, resizing and re-encoding may change image quality, framing, sound or metadata. Review the exported file before sharing it.
+
+5. Local storage and your files
+Projects and working copies are stored on your device. Keep independent copies of important source files and exports. Uninstalling the app, clearing app data, storage failures or device loss can remove private drafts. We cannot restore drafts from a developer-operated cloud account.
+Deleting a draft, clearing temporary files and removing an export record have different effects, as explained in the app and Privacy Policy. Manage completed exports separately in their saved location. Your chosen sharing or storage provider is responsible for its own service.
+
+6. Privacy and other services
+The Fralivo Privacy Policy explains the handling of selected media, local drafts, settings, exports, system backup and support correspondence. Android and any app or provider you choose for file access, storage or sharing operate under their own terms. Open-source components and bundled fonts remain subject to their applicable licenses and notices.
+
+7. Updates and availability
+We may improve, change or discontinue features, subject to applicable law. Updates may change supported formats or require newer system capabilities. We do not promise that every file or device will be compatible, that recognition will be error-free, or that processing will always finish without interruption.
+
+8. Consumer rights and responsibility
+We will use reasonable care in providing the app. To the extent permitted by applicable law, the app is provided on an available basis without a guarantee of uninterrupted operation or particular editing results. Nothing in these terms excludes mandatory consumer rights or liability that cannot lawfully be excluded, including liability for fraud, deliberate misconduct or other legally protected matters.
+Responsibility for any loss will be determined under applicable law, considering the circumstances and each party's obligations. These terms do not require you to waive mandatory remedies or agree to compulsory arbitration.
+
+9. Ending use and changes to these terms
+You may stop using or uninstall Fralivo at any time. Export or otherwise preserve files you need before removing local data. If we change these terms, the published version will show its effective date and any required notice will be provided. Changes do not retrospectively remove mandatory rights.
+
+10. Law, disputes and contact
+These terms apply subject to the laws and mandatory consumer protections that apply to you. They do not restrict access to a court or regulator where such access is protected by law. Contact us at fralivoapp@gmail.com with questions or requests concerning Fralivo.

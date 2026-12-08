@@ -1,6 +1,12 @@
 package com.example.myanzhuo
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import com.example.myanzhuo.ui.theme.LocalDeskDark
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
@@ -53,14 +59,14 @@ internal fun DeskApp(
     }
     val colors = MaterialTheme.colorScheme
     CompositionLocalProvider(DeskBusy provides (vm.saving || vm.saveRetry != null)) {
-        Surface(color = colors.background, contentColor = colors.onBackground) {
-            Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) {
+        Surface(color = Color.Transparent, contentColor = colors.onBackground) {
+            Column(Modifier.fillMaxSize().pearlBackground().safeDrawingPadding().imePadding()) {
                 Row(
                     Modifier.fillMaxWidth().padding(start = if (page.isHome) 16.dp else 5.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     if (!page.isHome) DeskIconButton(Glyph.BACK, "Back", enabled = vm.task?.phase != "Cleaning up", onClick = onBack)
-                    Text(page.title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
+                    Text(if (page == Page.TOOLS) "Fralivo" else page.title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
                     if (page == Page.TOOLS) {
                         DeskIconButton(Glyph.PROFILE, "Personal center") { vm.notice = null; vm.page = Page.PROFILE }
                         DeskIconButton(Glyph.SETTINGS, "Settings") { settings(Page.TOOLS) }
@@ -114,7 +120,7 @@ internal fun DeskApp(
                     }
                 }
                 if (page.isHome) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(1.dp)) {
+                    PearlNavigation {
                         NavAction("Tools", Glyph.TOOLS, page == Page.TOOLS, Modifier.weight(1f)) { vm.home(Page.TOOLS) }
                         NavAction("Projects", Glyph.PROJECTS, page == Page.PROJECTS, Modifier.weight(1f)) { goProjects(false) }
                     }
@@ -126,22 +132,6 @@ internal fun DeskApp(
 }
 
 private val Page.isHome get() = this == Page.PROJECTS || this == Page.TOOLS
-
-@Composable
-private fun NavAction(label: String, glyph: Glyph, active: Boolean, modifier: Modifier, click: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    Surface(
-        onClick = click, enabled = !DeskBusy.current, modifier = modifier.heightIn(min = 64.dp).semantics { selected = active; role = Role.Tab },
-        shape = PreviewShape, color = if (active) colors.primaryContainer else colors.surface,
-        contentColor = if (active) colors.onPrimaryContainer else colors.onSurface,
-        border = BorderStroke(1.dp, colors.outlineVariant)
-    ) {
-        Column(Modifier.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            DeskIcon(glyph)
-            Text(label, style = MaterialTheme.typography.labelLarge)
-        }
-    }
-}
 
 @Composable
 internal fun SaveRecovery(vm: DeskViewModel) {
@@ -159,16 +149,21 @@ internal fun SaveRecovery(vm: DeskViewModel) {
 @Composable
 private fun Tools(vm: DeskViewModel, onAll: () -> Unit) {
     val ready = !vm.loading && !vm.loadError
-    Paper {
-        HeroIllustration()
-        Section("Make the words easy to follow")
-        Muted("Create English captions from your own video.")
-        Action("Auto Captions", primary = true, enabled = ready) { vm.pick(Entry.CAPTIONS) }
+    Text("What will you create?", style = MaterialTheme.typography.headlineSmall,
+        modifier = Modifier.padding(top = 12.dp, bottom = 6.dp))
+    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        ToolTile(Glyph.CAPTIONS, "Auto Captions", "Turn speech into English subtitles", 0,
+            Modifier.weight(1f).fillMaxHeight(), ready) { vm.pick(Entry.CAPTIONS) }
+        ToolTile(Glyph.VIDEO, "Video Editor", "Trim, split & arrange", 1,
+            Modifier.weight(1f).fillMaxHeight(), ready) { vm.pick(Entry.VIDEO) }
     }
-    ToolTile(Glyph.VIDEO, "Video Editor", "Trim, split and arrange clips", enabled = ready) { vm.pick(Entry.VIDEO) }
+    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        ToolTile(Glyph.TOOLS, "Filters", "Find your color mood", 2,
+            Modifier.weight(1f).fillMaxHeight(), ready) { vm.panel = Panel("ET-Q01") }
+        ToolTile(Glyph.PHOTO, "Photo Tools", "Crop, rotate & fine-tune", 3,
+            Modifier.weight(1f).fillMaxHeight(), ready) { vm.pick(Entry.PHOTO) }
+    }
     if (vm.modelUnavailable) Paper { Status("Caption model unavailable. Select a video to try preparing it again.", error = true) }
-    ToolTile(Glyph.TOOLS, "Filters", "Adjust video or photo color", enabled = ready) { vm.panel = Panel("ET-Q01") }
-    ToolTile(Glyph.PHOTO, "Photo Tools", "Crop and tune one photo", enabled = ready) { vm.pick(Entry.PHOTO) }
     Paper {
         Section("Recent projects")
         when {
@@ -190,36 +185,40 @@ private fun Tools(vm: DeskViewModel, onAll: () -> Unit) {
 }
 
 @Composable
-private fun HeroIllustration() {
-    val accent = MaterialTheme.colorScheme.primary
-    val behind = MaterialTheme.colorScheme.primaryContainer
-    val ink = MaterialTheme.colorScheme.onPrimaryContainer
-    Canvas(Modifier.fillMaxWidth().height(138.dp)) {
-        val frame = minOf(size.width * .68f, 240.dp.toPx())
-        val x = (size.width - frame) / 2
-        drawRoundRect(behind, Offset(x - 23.dp.toPx(), 6.dp.toPx()), Size(frame, size.height - 28.dp.toPx()),
-            CornerRadius(18.dp.toPx()))
-        val outline = Offset(x + 14.dp.toPx(), 19.dp.toPx())
-        drawRoundRect(ink, outline, Size(frame, size.height - 35.dp.toPx()), CornerRadius(15.dp.toPx()), style = Stroke(2.dp.toPx()))
-        val caption = Offset(outline.x + 17.dp.toPx(), size.height * .59f)
-        drawRoundRect(accent, caption, Size(frame * .67f, 22.dp.toPx()), CornerRadius(6.dp.toPx()))
-        drawLine(Color(0xFF171816), caption + Offset(10.dp.toPx(), 11.dp.toPx()),
-            caption + Offset(frame * .50f, 11.dp.toPx()), strokeWidth = 2.dp.toPx())
-    }
-}
-
-@Composable
-private fun ToolTile(glyph: Glyph, title: String, detail: String, enabled: Boolean, click: () -> Unit) {
-    Paper(Modifier.clickable(enabled = enabled && !DeskBusy.current, onClick = click)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-            Surface(shape = PreviewShape, color = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer) {
-                Box(Modifier.size(46.dp), contentAlignment = Alignment.Center) { DeskIcon(glyph) }
+private fun ToolTile(
+    glyph: Glyph, title: String, detail: String, tone: Int,
+    modifier: Modifier, enabled: Boolean, click: () -> Unit
+) {
+    val dark = LocalDeskDark.current
+    val colors = MaterialTheme.colorScheme
+    val background = if (dark) listOf(
+        Color(0xFF30394B), Color(0xFF49343A), Color(0xFF3D3551), Color(0xFF29413B)
+    ) else listOf(
+        Color(0xFFE0E8F5), Color(0xFFF9DCCF), Color(0xFFE9DFF7), Color(0xFFD8EAE2)
+    )
+    val accent = if (dark) listOf(
+        Color(0xFFBDD3FA), Color(0xFFFFC5AA), Color(0xFFD7C2FF), Color(0xFFB3E2CD)
+    ) else listOf(
+        Color(0xFF293F63), Color(0xFF813E2E), Color(0xFF5C4081), Color(0xFF2C6252)
+    )
+    val shape = RoundedCornerShape(28.dp)
+    Surface(onClick = click, enabled = enabled && !DeskBusy.current,
+        modifier = modifier.heightIn(min = 214.dp), shape = shape,
+        color = background[tone], contentColor = colors.onSurface) {
+        Column(Modifier.background(Brush.linearGradient(listOf(
+            background[tone], background[tone].copy(alpha = .65f)
+        ))).padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Surface(shape = RoundedCornerShape(25.dp),
+                color = accent[tone], contentColor = if (dark) Color(0xFF29262E) else Color.White) {
+                Box(Modifier.size(80.dp), contentAlignment = Alignment.Center) {
+                    DeskIcon(glyph, Modifier.size(44.dp))
+                }
             }
-            Column {
-                Text(title, style = MaterialTheme.typography.titleSmall)
-                Muted(detail)
-            }
+            Spacer(Modifier.height(4.dp))
+            Text(title, style = MaterialTheme.typography.titleMedium, fontSize = 19.sp,
+                lineHeight = 23.sp, fontWeight = FontWeight.Bold)
+            Text(detail, style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurface.copy(alpha = .76f))
         }
     }
 }

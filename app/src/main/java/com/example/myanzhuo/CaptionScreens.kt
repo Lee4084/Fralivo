@@ -22,7 +22,7 @@ internal fun GenerateCaptions(vm: DeskViewModel, draft: Draft, onStorage: () -> 
         }
         Section("English")
         Text(targets.joinToString(", ") { "Clip ${draft.clips.indexOf(it) + 1}" }.ifEmpty { "No clips selected" })
-        Muted("Selected range · " + time(targets.sumOf { it.duration }, true))
+        Muted("Selected range · " + time(targets.sumOf { it.duration }))
         Text("Movia uses the source audio on this device. It can generate captions from muted clips.")
         if (targets.any { !it.asset.audio }) {
             Muted("${targets.count { !it.asset.audio }} of the selected clips have no audio track.")
@@ -136,7 +136,7 @@ private fun CaptionLine(vm: DeskViewModel, draft: Draft, clip: Clip, cue: Cue, p
     val current = vm.position in draft.projectTime(clip.id, cue.start) until draft.projectTime(clip.id, cue.end)
     Column(Modifier.fillMaxWidth().clickable(enabled = !DeskBusy.current) { vm.jump(clip, cue.start, cue.end, true) },
         verticalArrangement = Arrangement.spacedBy(3.dp)) {
-        Muted(time(draft.projectTime(clip.id, cue.start), true) + " – " + time(draft.projectTime(clip.id, cue.end), true))
+        Muted(time(draft.projectTime(clip.id, cue.start)) + " – " + time(draft.projectTime(clip.id, cue.end)))
         Text(cue.text, style = if (current) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyLarge)
         if (current) Muted("At playhead")
         Status(cue.review.label, error = cue.review == Review.NEEDS_REVIEW, success = cue.review == Review.REVIEWED)
@@ -169,13 +169,15 @@ internal fun EditCaption(vm: DeskViewModel, draft: Draft, clip: Clip, original: 
     val initialStart = original?.start ?: fresh?.first ?: clip.start
     val initialEnd = original?.end ?: fresh?.last ?: minOf(clip.end, clip.start + 2000)
     var text by rememberSaveable(original?.id, stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(original?.text.orEmpty())) }
-    var start by rememberSaveable(original?.id) { mutableStateOf(time(draft.projectTime(clip.id, initialStart), true)) }
-    var end by rememberSaveable(original?.id) { mutableStateOf(time(draft.projectTime(clip.id, initialEnd), true)) }
+    var start by rememberSaveable(original?.id) { mutableStateOf(time(draft.projectTime(clip.id, initialStart))) }
+    var end by rememberSaveable(original?.id) { mutableStateOf(time(draft.projectTime(clip.id, initialEnd))) }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
     var confirm by rememberSaveable { mutableStateOf(false) }
     var play by rememberSaveable { mutableStateOf(false) }
-    val low = parseTime(start)?.let { draft.sourceTime(clip.id, it) }
-    val high = parseTime(end)?.let { draft.sourceTime(clip.id, it) }
+    val low = if (start == time(draft.projectTime(clip.id, initialStart))) initialStart
+        else parseTime(start)?.let { draft.sourceTime(clip.id, it) }
+    val high = if (end == time(draft.projectTime(clip.id, initialEnd))) initialEnd
+        else parseTime(end)?.let { draft.sourceTime(clip.id, it) }
     val normalized = normalizeCaption(text.text)
     val changed = normalized != original?.text.orEmpty() || low != initialStart || high != initialEnd
     val back = {
@@ -203,7 +205,7 @@ internal fun EditCaption(vm: DeskViewModel, draft: Draft, clip: Clip, original: 
         }
     }
     DeskDialog(if (original == null) "Add caption" else "Edit caption", back) {
-        Muted("Use project time in mm:ss.SSS. Keep these times inside this clip.")
+        Muted("Use project time in mm:ss. Keep these times inside this clip.")
         if (play && low != null && high != null && low >= clip.start && high > low && high <= clip.end) {
             FileVideoPreview(clip.fileUri(), clip.asset.duration, low, high, height = 112.dp, autoPlay = true)
             Action("Stop listening") { play = false }

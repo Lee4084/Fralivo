@@ -1,0 +1,21 @@
+Fralivo brings English video captions and everyday editing tools into one local workspace. Start with your own video or photo, make your changes, and save the result on your device.
+
+ENGLISH AUTO CAPTIONS
+Generate English subtitles from the audio in your selected videos using on-device speech recognition. Review each line, correct words and adjust timing before export. Caption generation works with English speech; results vary with audio quality and should be checked before sharing.
+
+LIGHT VIDEO EDITING
+Trim clips, split a clip at the playhead, arrange the order and combine your selected clips into one video. Adjust the canvas ratio, mute original audio and apply basic color filters. Keep captions alongside your edits and review any lines marked for attention after a cut or split.
+
+FILTERS AND PHOTO TOOLS
+Choose Original, Warm, Cool, Mono or Soft, then fine-tune the look with the available adjustments. For a single photo, crop, rotate, adjust and export as JPG or PNG. Photo editing has its own workflow.
+
+SAVE AND RETURN TO YOUR WORK
+Keep local drafts and reopen them from Projects. Export videos as MP4 and photos as JPG or PNG. Available video resolutions depend on your device's encoder support. Share an exported file through Android's sharing options when you are ready.
+
+ON-DEVICE PROCESSING
+English speech recognition and editing run on your device. The recognition model is included with the app. Use Fralivo without creating an account. Selected media and captions are not uploaded to a Fralivo server. If you choose an online file provider, sharing app or backup service, that service handles files according to your choices and its own practices.
+
+BEFORE YOU START
+The current version supports projects of up to five video clips and three minutes of selected video. Video import supports SDR MP4 with H.264 video and AAC audio, or no audio track. English caption generation requires suitable English speech audio. Photo import supports JPEG and PNG. Device capability, media size and available storage can affect processing and export. Keep Fralivo open while a task is running, then check your saved file.
+
+Questions or feedback? Contact fralivoapp@gmail.com.
