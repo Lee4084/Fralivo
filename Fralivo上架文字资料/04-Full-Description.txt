@@ -18,4 +18,4 @@ English speech recognition and editing run on your device. The recognition model
 BEFORE YOU START
 The current version supports projects of up to five video clips and three minutes of selected video. Video import supports SDR MP4 with H.264 video and AAC audio, or no audio track. English caption generation requires suitable English speech audio. Photo import supports JPEG and PNG. Device capability, media size and available storage can affect processing and export. Keep Fralivo open while a task is running, then check your saved file.
 
-Questions or feedback? Contact fralivoapp@gmail.com.
+Questions or feedback? Contact yangtzerivertributary@outlook.com.

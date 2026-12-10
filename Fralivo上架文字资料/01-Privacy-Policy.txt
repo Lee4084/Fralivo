@@ -1,10 +1,10 @@
 Fralivo Privacy Policy
 
 Effective date December 3, 2026
-Privacy contact fralivoapp@gmail.com
+Privacy contact yangtzerivertributary@outlook.com
 
 1. About this policy
-Fralivo is an Android app for English video captions, simple video editing, filters and single-photo editing. This policy explains how the current version handles information when you use these features. For questions about the practices described here, contact fralivoapp@gmail.com.
+Fralivo is an Android app for English video captions, simple video editing, filters and single-photo editing. This policy explains how the current version handles information when you use these features. For questions about the practices described here, contact yangtzerivertributary@outlook.com.
 
 2. Information processed on your device
 When you select a video or photo through Android's media picker or file picker, Fralivo accesses the selected file and creates an app-private working copy. It processes video frames, images, audio contained in selected videos, and file information such as file name, duration, size, dimensions and orientation to import, preview, edit and export your media.
@@ -27,14 +27,14 @@ Uninstalling Fralivo or clearing its app data removes its private workspace. Com
 Fralivo uses local libraries including AndroidX and Media3 for the interface and media processing, Vosk for speech recognition, Gson for local data handling, JNA for native integration, and ExifInterface for image metadata. Outfit and Manrope fonts are bundled with the app. These integrations are used for the local features described above. Android media selection, file storage, sharing, backup and app distribution are separate platform services governed by their providers' practices.
 
 7. Contacting support
-If you email fralivoapp@gmail.com, we receive your email address, message and any attachments you voluntarily send through the email providers involved. We use this information to answer your request and investigate the issue. Include only information needed for support. Support correspondence is retained while needed to resolve and follow up on the request or meet applicable legal obligations. You can contact the same address to request access, correction or deletion of information you supplied to us, subject to applicable law.
+If you email yangtzerivertributary@outlook.com, we receive your email address, message and any attachments you voluntarily send through the email providers involved. We use this information to answer your request and investigate the issue. Include only information needed for support. Support correspondence is retained while needed to resolve and follow up on the request or meet applicable legal obligations. You can contact the same address to request access, correction or deletion of information you supplied to us, subject to applicable law.
 
 8. Security and your choices
 Fralivo uses Android's app-private storage for its workspace. You control selected source files, saved projects, exports, sharing destinations and system backup choices. No device or storage method can guarantee protection against every loss or unauthorized access. Protect your device and keep independent copies of files you need.
-Depending on your location, you may have privacy rights under applicable law, including access, correction, deletion or complaint rights. Contact fralivoapp@gmail.com about information you have supplied to us. Local media and projects can be managed using the controls described above. You may also contact your local data-protection authority where applicable.
+Depending on your location, you may have privacy rights under applicable law, including access, correction, deletion or complaint rights. Contact yangtzerivertributary@outlook.com about information you have supplied to us. Local media and projects can be managed using the controls described above. You may also contact your local data-protection authority where applicable.
 
 9. Younger users
-If you are below the age at which you may independently consent to data processing or use the app under local law, involve a parent or guardian. If a parent or guardian believes a child has sent us personal information through support, contact fralivoapp@gmail.com so we can address the request under applicable law.
+If you are below the age at which you may independently consent to data processing or use the app under local law, involve a parent or guardian. If a parent or guardian believes a child has sent us personal information through support, contact yangtzerivertributary@outlook.com so we can address the request under applicable law.
 
 10. Changes and contact
-We may update this policy when our features or data practices change. The published policy will state its effective date. Material changes will be communicated as required by applicable law. Privacy questions may be sent to fralivoapp@gmail.com, with Fralivo in the subject line.
+We may update this policy when our features or data practices change. The published policy will state its effective date. Material changes will be communicated as required by applicable law. Privacy questions may be sent to yangtzerivertributary@outlook.com, with Fralivo in the subject line.
